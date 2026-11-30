@@ -34,8 +34,10 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 
 ##### New Plugins
 - Watchcat: Improved hang detection. When the main loop stalls, Watchcat repeatedly samples the main thread’s callstack, aggregates the most frequent stacks, and logs them to pinpoint the cause. Stalls that never recover force a fatal shutdown. Do not run alongside the Watchdog: They really don't get along.
+- FastRegExp: Faster versions of RegExpMatch(), RegExpIterate() and RegExpReplace() on Boost.Regex, with a cache of compiled expressions.
 
 ##### New NWScript Functions
+- FastRegExp: Match(), Iterate(), Replace(), ClearCache(), SetCacheSize(), GetCacheSize()
 - Player: GetOpenStore()
 - Player: ReloadResources()
 - Player: GetControllingPlayer()
