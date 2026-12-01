@@ -64,6 +64,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - HTTPClient: Enable three custom fields to pass to response.
 - Core: per-object storage lookups (`nwnxGet`) no longer copy the whole map, or create storage for objects that have none, on every call; this speeds up the Appearance and Player per-object update hooks.
 - Race: the effect-apply hook no longer adds a child-race map entry for every new effect parameter or copies the child list, and does nothing when no child races are set.
+- Compatibility: **!!Breaking Change!!** `inc_array` stores each array as a local json variable on its owner instead of a table in the module's SQLite database, which is 9-200x faster depending on the operation. Reads and searches are now typed (a number stored with `Array_PushBack_Str()` reads as 0 with `Array_At_Int()`), and `Array_Sort*()` ignores its type parameter. See the header of `inc_array.nss`. Unit test: `inc_array_t.nss`.
 
 ### Deprecated
 - N/A
